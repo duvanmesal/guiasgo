@@ -1,0 +1,70 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>GuiasGoColombia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="home-page">
+  <section class="map-preview">
+    <div class="map-grid" aria-hidden="true"></div>
+    <span class="pin pin-a"></span>
+    <span class="pin pin-b"></span>
+    <span class="pin pin-c"></span>
+    <div class="map-panel">
+      <p class="eyebrow">Cerca de ti</p>
+      <h1>{{ data.filteredGuides().length }} guias disponibles</h1>
+      <p>{{ data.filters().city }} · {{ data.filters().language }} · {{ data.filters().specialty }}</p>
+      <div class="map-actions">
+        <ion-button size="small" routerLink="/map">Abrir mapa</ion-button>
+        <ion-button size="small" fill="outline" routerLink="/tourist/filters">Filtros</ion-button>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Recomendados</p>
+        <h2>Guias certificados</h2>
+      </div>
+      <ion-button fill="clear" size="small" routerLink="/tourist/filters">Ajustar</ion-button>
+    </div>
+
+    <div class="card-stack" *ngIf="data.filteredGuides().length; else noGuides">
+      <app-guide-card
+        *ngFor="let guide of data.filteredGuides()"
+        [guide]="guide"
+        actionLabel="Solicitar"
+        (action)="openGuide($event)"
+      ></app-guide-card>
+    </div>
+
+    <ng-template #noGuides>
+      <article class="empty-state">
+        <strong>No hay guias con estos filtros</strong>
+        <span>Prueba otra ciudad, idioma o disponibilidad.</span>
+      </article>
+    </ng-template>
+  </section>
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+    <ion-tab-button routerLink="/tourist/home">
+      <ion-icon name="home"></ion-icon>
+      <span>Inicio</span>
+    </ion-tab-button>
+    <ion-tab-button routerLink="/map">
+      <ion-icon name="map"></ion-icon>
+      <span>Mapa</span>
+    </ion-tab-button>
+    <ion-tab-button routerLink="/history">
+      <ion-icon name="time"></ion-icon>
+      <span>Historial</span>
+    </ion-tab-button>
+    <ion-tab-button routerLink="/profile">
+      <ion-icon name="person"></ion-icon>
+      <span>Perfil</span>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

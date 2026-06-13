@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Solicitar servicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding request-page" *ngIf="guide as guide">
+  <section class="page-intro">
+    <p class="eyebrow">Solicitud tipo Uber</p>
+    <h1>{{ guide.fullName }}</h1>
+    <p>{{ guide.city }} · estimado {{ guide.hourlyRate * 2 | currency: 'COP':'symbol-narrow':'1.0-0' }}</p>
+  </section>
+
+  <form class="form-stack" (ngSubmit)="submit(guide)">
+    <ion-item>
+      <ion-label position="stacked">Punto de encuentro</ion-label>
+      <ion-input name="meetingPoint" [(ngModel)]="meetingPoint"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Notas para el guia</ion-label>
+      <ion-textarea name="notes" rows="4" [(ngModel)]="notes"></ion-textarea>
+    </ion-item>
+
+    <article class="info-card">
+      <h2>Resumen</h2>
+      <p>El guia recibira una solicitud mock y podra aceptar o rechazar desde la vista de guia.</p>
+    </article>
+
+    <ion-button type="submit" expand="block" size="large">Enviar solicitud</ion-button>
+  </form>
+</ion-content>

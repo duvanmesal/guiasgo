@@ -1,0 +1,28 @@
+.timeline {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  align-items: center;
+  color: #6a7780;
+  font-weight: 700;
+}
+
+.timeline__item--done {
+  color: #0f8b62;
+}
+
+.timeline__marker {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf7f2;
+}

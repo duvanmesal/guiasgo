@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Servicio activo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding active-page">
+  <ng-container *ngIf="flow.activeRequest() as request; else noService">
+    <section class="page-intro">
+      <p class="eyebrow">Estado actual</p>
+      <h1>{{ labels[request.status] }}</h1>
+      <p>{{ request.guideName }} · {{ request.city }} · {{ request.estimatedPrice | currency: 'COP':'symbol-narrow':'1.0-0' }}</p>
+    </section>
+
+    <article class="info-card">
+      <h2>Punto de encuentro</h2>
+      <p>{{ request.meetingPoint }}</p>
+    </article>
+
+    <article class="info-card">
+      <h2>Linea de tiempo</h2>
+      <app-status-timeline [currentStatus]="request.status"></app-status-timeline>
+    </article>
+
+    <div class="action-grid">
+      <ion-button expand="block" (click)="flow.advance()">Avanzar estado</ion-button>
+      <ion-button expand="block" color="warning" fill="outline" (click)="flow.cancel()">Cancelar</ion-button>
+      <ion-button expand="block" color="danger" fill="outline" (click)="flow.report()">Reportar</ion-button>
+    </div>
+
+    <ion-button expand="block" routerLink="/history" fill="clear">Ver historial</ion-button>
+  </ng-container>
+
+  <ng-template #noService>
+    <article class="empty-state">
+      <strong>No hay servicio activo</strong>
+      <span>Solicita un guia para ver el seguimiento.</span>
+      <ion-button routerLink="/tourist/home">Buscar guia</ion-button>
+    </article>
+  </ng-template>
+</ion-content>

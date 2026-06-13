@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-page">
+  <section class="profile-header">
+    <img src="assets/avatar-tourist.svg" alt="Avatar de usuario" />
+    <h1>Laura Martinez</h1>
+    <p>Rol activo: {{ session.activeRole() }}</p>
+  </section>
+
+  <section class="content-section">
+    <article class="info-card">
+      <h2>Datos de contacto</h2>
+      <p>laura@example.com</p>
+      <p>+57 300 111 2233</p>
+    </article>
+
+    <article class="info-card">
+      <h2>Preferencias turisticas</h2>
+      <div class="chips">
+        <span *ngFor="let interest of interests">{{ interest }}</span>
+      </div>
+    </article>
+
+    <article class="info-card emergency-card">
+      <span>
+        <strong>Contacto de emergencia</strong>
+        <small>+57 311 555 8899</small>
+      </span>
+      <ion-button color="danger" size="small">
+        <ion-icon name="alert-circle"></ion-icon>
+        SOS
+      </ion-button>
+    </article>
+
+    <ion-button expand="block" routerLink="/auth/select-role" fill="outline">Cambiar rol</ion-button>
+  </section>
+</ion-content>

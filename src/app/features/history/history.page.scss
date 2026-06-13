@@ -1,0 +1,31 @@
+.history-page {
+  --background: #f6f8fa;
+}
+
+.history-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  h2 {
+    margin-bottom: 4px;
+  }
+
+  small {
+    display: block;
+    margin-top: 6px;
+    color: #5d6b73;
+  }
+}
+
+.history-card__meta {
+  display: grid;
+  align-content: start;
+  justify-items: end;
+  gap: 10px;
+  min-width: 92px;
+
+  strong {
+    color: #155e75;
+  }
+}

@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mapa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="map-page" [fullscreen]="true">
+  <section class="mock-map">
+    <div class="street street-one"></div>
+    <div class="street street-two"></div>
+    <button
+      *ngFor="let guide of data.guides; let index = index"
+      type="button"
+      class="guide-pin"
+      [class.guide-pin--muted]="!guide.isAvailable"
+      [style.left.%]="18 + index * 18"
+      [style.top.%]="24 + (index % 2) * 24"
+      (click)="openGuide(guide.id)"
+      [attr.aria-label]="'Abrir perfil de ' + guide.fullName"
+    >
+      <ion-icon name="person"></ion-icon>
+    </button>
+  </section>
+
+  <section class="floating-sheet">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Mapa simulado</p>
+        <h1>Guias cercanos</h1>
+      </div>
+      <ion-button size="small" routerLink="/tourist/filters">Filtros</ion-button>
+    </div>
+
+    <button *ngFor="let guide of data.guides" class="map-result" type="button" (click)="openGuide(guide.id)">
+      <span>
+        <strong>{{ guide.fullName }}</strong>
+        <small>{{ guide.city }} · {{ guide.distanceKm }} km · {{ guide.rating }} estrellas</small>
+      </span>
+      <ion-icon name="chevron-forward"></ion-icon>
+    </button>
+  </section>
+</ion-content>

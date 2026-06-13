@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Disponibilidad</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding availability-page">
+  <section class="page-intro">
+    <p class="eyebrow">Agenda mock</p>
+    <h1>Controla tu disponibilidad</h1>
+    <p>Estos controles son visuales y preparan el futuro modelo de agenda.</p>
+  </section>
+
+  <div class="form-stack">
+    <ion-item>
+      <ion-toggle name="availableNow" [(ngModel)]="availableNow" labelPlacement="end">Disponible ahora</ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-checkbox name="mornings" [(ngModel)]="mornings" labelPlacement="end">Mananas</ion-checkbox>
+    </ion-item>
+    <ion-item>
+      <ion-checkbox name="afternoons" [(ngModel)]="afternoons" labelPlacement="end">Tardes</ion-checkbox>
+    </ion-item>
+    <ion-item>
+      <ion-checkbox name="weekends" [(ngModel)]="weekends" labelPlacement="end">Fines de semana</ion-checkbox>
+    </ion-item>
+    <ion-button expand="block">Guardar disponibilidad mock</ion-button>
+  </div>
+</ion-content>

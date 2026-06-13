@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Crear cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding auth-page">
+  <section class="page-intro">
+    <p class="eyebrow">Registro mock</p>
+    <h1>Datos basicos</h1>
+    <p>La validacion real se conectara cuando exista backend.</p>
+  </section>
+
+  <form (ngSubmit)="submit()" class="form-stack">
+    <ion-item>
+      <ion-label position="stacked">Nombre completo</ion-label>
+      <ion-input name="fullName" [(ngModel)]="fullName"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Correo</ion-label>
+      <ion-input type="email" name="email" [(ngModel)]="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Telefono</ion-label>
+      <ion-input type="tel" name="phone" [(ngModel)]="phone"></ion-input>
+    </ion-item>
+
+    <ion-button type="submit" expand="block">Crear y continuar</ion-button>
+    <ion-button routerLink="/auth/select-role" fill="clear" expand="block">Cambiar rol</ion-button>
+  </form>
+</ion-content>

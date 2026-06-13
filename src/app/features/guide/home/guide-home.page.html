@@ -1,0 +1,71 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Home guia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding guide-page">
+  <section class="guide-summary">
+    <img src="assets/avatar-guide.svg" alt="Avatar de guia" />
+    <div>
+      <p class="eyebrow">Perfil profesional</p>
+      <h1>Camila Rojas</h1>
+      <p>Cartagena · Ingles, Frances · Verificada</p>
+    </div>
+  </section>
+
+  <article class="info-card availability-card">
+    <span>
+      <strong>Disponibilidad</strong>
+      <small>Visible para turistas cercanos</small>
+    </span>
+    <b>Activa</b>
+  </article>
+
+  <article class="info-card" *ngIf="flow.activeRequest() as request; else noRequest">
+    <p class="eyebrow">Solicitud entrante</p>
+    <h2>{{ request.city }} · {{ labels[request.status] }}</h2>
+    <p>{{ request.meetingPoint }}</p>
+    <ion-button routerLink="/guide/requests">Responder solicitud</ion-button>
+  </article>
+
+  <ng-template #noRequest>
+    <article class="empty-state">
+      <strong>No hay solicitudes activas</strong>
+      <span>Cuando un turista solicite el servicio, aparecera aqui.</span>
+      <ion-button routerLink="/tourist/home" fill="outline">Simular como turista</ion-button>
+    </article>
+  </ng-template>
+
+  <div class="quick-actions">
+    <ion-button routerLink="/guide/availability" expand="block" fill="outline">
+      <ion-icon name="calendar"></ion-icon>
+      Gestionar disponibilidad
+    </ion-button>
+    <ion-button routerLink="/guide/documents" expand="block" fill="outline">
+      <ion-icon name="document-text"></ion-icon>
+      Documentos
+    </ion-button>
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-tab-bar>
+    <ion-tab-button routerLink="/guide/home">
+      <ion-icon name="home"></ion-icon>
+      <span>Inicio</span>
+    </ion-tab-button>
+    <ion-tab-button routerLink="/guide/requests">
+      <ion-icon name="notifications"></ion-icon>
+      <span>Solicitudes</span>
+    </ion-tab-button>
+    <ion-tab-button routerLink="/guide/availability">
+      <ion-icon name="calendar"></ion-icon>
+      <span>Agenda</span>
+    </ion-tab-button>
+    <ion-tab-button routerLink="/profile">
+      <ion-icon name="person"></ion-icon>
+      <span>Perfil</span>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-footer>

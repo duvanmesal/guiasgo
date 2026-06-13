@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Ingresar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding auth-page">
+  <section class="page-intro">
+    <p class="eyebrow">Acceso mock</p>
+    <h1>Bienvenido de nuevo</h1>
+    <p>Usa cualquier correo y contrasena para entrar al prototipo.</p>
+  </section>
+
+  <form (ngSubmit)="submit()" class="form-stack">
+    <ion-item>
+      <ion-label position="stacked">Correo</ion-label>
+      <ion-input type="email" name="email" [(ngModel)]="email"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Contrasena</ion-label>
+      <ion-input type="password" name="password" [(ngModel)]="password"></ion-input>
+    </ion-item>
+
+    <ion-button type="submit" expand="block">Ingresar</ion-button>
+    <ion-button routerLink="/auth/register" fill="clear" expand="block">Crear cuenta</ion-button>
+  </form>
+</ion-content>

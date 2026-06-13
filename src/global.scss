@@ -35,3 +35,164 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+* {
+  box-sizing: border-box;
+}
+
+ion-toolbar {
+  --background: #ffffff;
+  --color: #172026;
+}
+
+ion-content {
+  --color: #172026;
+}
+
+ion-button {
+  font-weight: 800;
+  text-transform: none;
+}
+
+.page-intro {
+  margin: 4px 0 22px;
+
+  h1 {
+    margin: 4px 0 8px;
+    color: #172026;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.08;
+  }
+
+  p {
+    margin: 0;
+    color: #5d6b73;
+    line-height: 1.45;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: #0f8b62;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2 {
+    color: #172026;
+    font-size: 22px;
+    font-weight: 900;
+  }
+}
+
+.content-section {
+  padding: 18px;
+}
+
+.card-stack {
+  display: grid;
+  gap: 14px;
+}
+
+.info-card,
+.empty-state {
+  padding: 16px;
+  border: 1px solid rgba(15, 139, 98, 0.12);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(23, 32, 38, 0.08);
+}
+
+.info-card {
+  margin-bottom: 14px;
+
+  h2 {
+    margin: 0 0 8px;
+    color: #172026;
+    font-size: 18px;
+    font-weight: 900;
+  }
+
+  p {
+    margin: 0;
+    color: #5d6b73;
+    line-height: 1.45;
+  }
+}
+
+.empty-state {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+
+  strong {
+    color: #172026;
+    font-size: 18px;
+  }
+
+  span {
+    color: #5d6b73;
+  }
+}
+
+.form-stack {
+  display: grid;
+  gap: 14px;
+
+  ion-item {
+    --background: #ffffff;
+    --border-color: rgba(15, 139, 98, 0.14);
+    --border-radius: 8px;
+    --padding-start: 12px;
+    border-radius: 8px;
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  span {
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: #eef8f3;
+    color: #0f6f50;
+    font-size: 12px;
+    font-weight: 800;
+  }
+}
+
+.document-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  strong,
+  small {
+    display: block;
+  }
+
+  small {
+    margin-top: 4px;
+    color: #5d6b73;
+  }
+}

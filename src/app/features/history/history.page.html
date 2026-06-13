@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Historial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding history-page">
+  <section class="page-intro">
+    <p class="eyebrow">Trazabilidad</p>
+    <h1>Servicios recientes</h1>
+    <p>Registro mock de solicitudes, cancelaciones y servicios completados.</p>
+  </section>
+
+  <div class="card-stack">
+    <article class="info-card history-card" *ngFor="let item of data.history">
+      <div>
+        <h2>{{ item.guideName }}</h2>
+        <p>{{ item.city }} · {{ item.requestedAt | date: 'mediumDate' }}</p>
+        <small>{{ item.notes }}</small>
+      </div>
+      <div class="history-card__meta">
+        <ion-badge [color]="item.status === 'completed' ? 'success' : 'medium'">{{ labels[item.status] }}</ion-badge>
+        <strong>{{ item.estimatedPrice | currency: 'COP':'symbol-narrow':'1.0-0' }}</strong>
+      </div>
+    </article>
+  </div>
+
+  <ion-button fill="clear" routerLink="/tourist/home">
+    <ion-icon name="arrow-back"></ion-icon>
+    Buscar otro guia
+  </ion-button>
+</ion-content>

@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Documentos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding documents-page">
+  <section class="page-intro">
+    <p class="eyebrow">Validacion simulada</p>
+    <h1>Certificaciones del guia</h1>
+    <p>La asociacion turistica podra revisar estos documentos cuando exista backend.</p>
+  </section>
+
+  <div class="card-stack">
+    <article class="info-card document-row" *ngFor="let document of documents">
+      <span>
+        <strong>{{ document.type }}</strong>
+        <small>{{ document.issuedBy }} · {{ document.issuedAt }}</small>
+      </span>
+      <ion-badge [color]="document.status === 'approved' ? 'success' : 'warning'">{{ document.status }}</ion-badge>
+    </article>
+  </div>
+</ion-content>

@@ -1,0 +1,8 @@
+<ol class="timeline">
+  <li class="timeline__item" *ngFor="let status of statuses" [class.timeline__item--done]="isDone(status)">
+    <span class="timeline__marker">
+      <ion-icon [name]="isDone(status) ? 'checkmark' : 'ellipse-outline'"></ion-icon>
+    </span>
+    <span>{{ labels[status] }}</span>
+  </li>
+</ol>

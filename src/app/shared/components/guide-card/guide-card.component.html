@@ -1,0 +1,35 @@
+<article class="guide-card">
+  <div class="guide-card__media">
+    <img [src]="guide.photoUrl" [alt]="'Foto de ' + guide.fullName" />
+    <ion-badge [color]="guide.isVerified ? 'success' : 'warning'">
+      {{ guide.isVerified ? 'Verificado' : 'En revision' }}
+    </ion-badge>
+  </div>
+
+  <div class="guide-card__body">
+    <div class="guide-card__heading">
+      <div>
+        <h3>{{ guide.fullName }}</h3>
+        <p>{{ guide.city }} · {{ guide.distanceKm }} km</p>
+      </div>
+      <span class="rating">
+        <ion-icon name="star"></ion-icon>
+        {{ guide.rating }}
+      </span>
+    </div>
+
+    <p class="guide-card__bio">{{ guide.bio }}</p>
+
+    <div class="chips" aria-label="Especialidades e idiomas">
+      <span *ngFor="let specialty of guide.specialties">{{ specialty }}</span>
+      <span *ngFor="let language of guide.languages">{{ language }}</span>
+    </div>
+
+    <div class="guide-card__footer">
+      <strong>{{ guide.hourlyRate | currency: 'COP':'symbol-narrow':'1.0-0' }}/h</strong>
+      <ion-button size="small" (click)="action.emit(guide.id)">
+        {{ actionLabel }}
+      </ion-button>
+    </div>
+  </div>
+</article>

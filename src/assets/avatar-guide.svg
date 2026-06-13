@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Avatar guia">
+  <rect width="160" height="160" rx="28" fill="#E9F7F1"/>
+  <circle cx="80" cy="62" r="30" fill="#0F8B62"/>
+  <path d="M32 140c7-31 27-48 48-48s41 17 48 48H32z" fill="#155E75"/>
+  <path d="M50 55c15-23 45-23 60 0-18 7-42 7-60 0z" fill="#F2C94C"/>
+</svg>

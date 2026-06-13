@@ -1,0 +1,31 @@
+.role-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.role-card {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 18px;
+  border: 1px solid rgba(15, 139, 98, 0.14);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #172026;
+  text-align: left;
+  box-shadow: 0 10px 24px rgba(23, 32, 38, 0.08);
+
+  ion-icon {
+    color: #0f8b62;
+    font-size: 30px;
+  }
+
+  strong {
+    font-size: 19px;
+  }
+
+  span {
+    color: #5d6b73;
+    line-height: 1.4;
+  }
+}

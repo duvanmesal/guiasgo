@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Filtros</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding filters-page">
+  <section class="page-intro">
+    <p class="eyebrow">Busqueda precisa</p>
+    <h1>Encuentra el guia adecuado</h1>
+    <p>Los filtros trabajan sobre datos simulados para demostrar la experiencia.</p>
+  </section>
+
+  <form class="form-stack">
+    <ion-item>
+      <ion-label position="stacked">Ciudad</ion-label>
+      <ion-select name="city" [(ngModel)]="draft.city">
+        <ion-select-option *ngFor="let city of cities" [value]="city">{{ city }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Idioma</ion-label>
+      <ion-select name="language" [(ngModel)]="draft.language">
+        <ion-select-option *ngFor="let language of languages" [value]="language.name">{{ language.name }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Especialidad</ion-label>
+      <ion-select name="specialty" [(ngModel)]="draft.specialty">
+        <ion-select-option *ngFor="let specialty of specialties" [value]="specialty.name">{{ specialty.name }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Calificacion minima</ion-label>
+      <ion-input type="number" name="minRating" min="1" max="5" [(ngModel)]="draft.minRating"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Tarifa maxima por hora</ion-label>
+      <ion-input type="number" name="maxHourlyRate" min="50000" step="10000" [(ngModel)]="draft.maxHourlyRate"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-checkbox name="onlyAvailable" [(ngModel)]="draft.onlyAvailable" labelPlacement="end">
+        Solo disponibles ahora
+      </ion-checkbox>
+    </ion-item>
+
+    <ion-button expand="block" (click)="apply()">Aplicar filtros</ion-button>
+    <ion-button expand="block" fill="outline" (click)="reset()">Restablecer</ion-button>
+  </form>
+</ion-content>

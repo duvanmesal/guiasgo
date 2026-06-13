@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Solicitudes recibidas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding requests-page">
+  <section class="page-intro">
+    <p class="eyebrow">Operacion del guia</p>
+    <h1>Solicitudes</h1>
+    <p>Acepta o rechaza servicios simulados.</p>
+  </section>
+
+  <article class="info-card" *ngIf="flow.activeRequest() as request; else noRequest">
+    <p class="eyebrow">{{ labels[request.status] }}</p>
+    <h2>{{ request.city }}</h2>
+    <p><strong>Punto:</strong> {{ request.meetingPoint }}</p>
+    <p>{{ request.notes }}</p>
+    <div class="action-grid">
+      <ion-button expand="block" (click)="accept()">Aceptar</ion-button>
+      <ion-button expand="block" color="danger" fill="outline" (click)="reject()">Rechazar</ion-button>
+    </div>
+  </article>
+
+  <ng-template #noRequest>
+    <article class="empty-state">
+      <strong>Sin solicitudes</strong>
+      <span>Genera una solicitud desde el flujo turista para probar esta vista.</span>
+      <ion-button routerLink="/tourist/home">Ir al Home turista</ion-button>
+    </article>
+  </ng-template>
+</ion-content>

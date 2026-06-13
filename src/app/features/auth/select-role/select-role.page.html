@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Selecciona tu rol</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <section class="page-intro">
+    <p class="eyebrow">Primer paso</p>
+    <h1>Configura la experiencia</h1>
+    <p>El prototipo ajusta la navegacion segun el rol seleccionado.</p>
+  </section>
+
+  <div class="role-grid">
+    <button type="button" class="role-card" (click)="choose('tourist')">
+      <ion-icon name="camera"></ion-icon>
+      <strong>Turista</strong>
+      <span>Buscar, filtrar y solicitar guias certificados.</span>
+    </button>
+
+    <button type="button" class="role-card" (click)="choose('guide')">
+      <ion-icon name="compass"></ion-icon>
+      <strong>Guia turistico</strong>
+      <span>Recibir solicitudes y gestionar disponibilidad.</span>
+    </button>
+
+    <button type="button" class="role-card" (click)="choose('admin')">
+      <ion-icon name="shield-checkmark"></ion-icon>
+      <strong>Asociacion</strong>
+      <span>Validar documentos y revisar reportes.</span>
+    </button>
+  </div>
+
+  <ion-button class="ion-margin-top" fill="clear" routerLink="/auth/login">Ya tengo cuenta</ion-button>
+</ion-content>

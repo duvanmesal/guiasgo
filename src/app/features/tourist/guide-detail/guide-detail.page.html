@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detalle del guia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="guide-detail" *ngIf="guide as guide">
+  <section class="profile-hero">
+    <img [src]="guide.photoUrl" [alt]="'Foto de ' + guide.fullName" />
+    <div>
+      <ion-badge [color]="guide.isVerified ? 'success' : 'warning'">
+        {{ guide.isVerified ? 'Guia verificado' : 'Validacion pendiente' }}
+      </ion-badge>
+      <h1>{{ guide.fullName }}</h1>
+      <p>{{ guide.city }} · {{ guide.yearsExperience }} anos de experiencia</p>
+      <strong><ion-icon name="star"></ion-icon> {{ guide.rating }} · {{ guide.reviewCount }} resenas</strong>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <article class="info-card">
+      <h2>Perfil profesional</h2>
+      <p>{{ guide.bio }}</p>
+    </article>
+
+    <article class="info-card">
+      <h2>Idiomas y especialidades</h2>
+      <div class="chips">
+        <span *ngFor="let language of guide.languages">{{ language }}</span>
+        <span *ngFor="let specialty of guide.specialties">{{ specialty }}</span>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <h2>Certificaciones</h2>
+      <div class="document-row" *ngFor="let certification of data.getCertificationsByGuide(guide.id)">
+        <span>
+          <strong>{{ certification.type }}</strong>
+          <small>{{ certification.issuedBy }}</small>
+        </span>
+        <ion-badge [color]="certification.status === 'approved' ? 'success' : 'warning'">{{ certification.status }}</ion-badge>
+      </div>
+    </article>
+
+    <article class="info-card price-card">
+      <span>Tarifa estimada</span>
+      <strong>{{ guide.hourlyRate | currency: 'COP':'symbol-narrow':'1.0-0' }}/hora</strong>
+    </article>
+
+    <ion-button expand="block" size="large" [routerLink]="['/tourist/request', guide.id]">Solicitar guia</ion-button>
+  </section>
+</ion-content>

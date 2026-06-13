@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Asociacion turistica</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding admin-page">
+  <section class="page-intro">
+    <p class="eyebrow">Panel administrativo mock</p>
+    <h1>Validacion y control</h1>
+    <p>Vista inicial para presentar supervision institucional.</p>
+  </section>
+
+  <section class="stats-grid">
+    <article>
+      <strong>{{ data.guides.length }}</strong>
+      <span>Guias registrados</span>
+    </article>
+    <article>
+      <strong>{{ data.certifications.length }}</strong>
+      <span>Documentos</span>
+    </article>
+    <article>
+      <strong>{{ data.complaints.length }}</strong>
+      <span>Reportes</span>
+    </article>
+  </section>
+
+  <article class="info-card">
+    <h2>Documentos por revisar</h2>
+    <div class="document-row" *ngFor="let certification of data.certifications">
+      <span>
+        <strong>{{ certification.type }}</strong>
+        <small>{{ certification.issuedBy }}</small>
+      </span>
+      <ion-badge [color]="certification.status === 'approved' ? 'success' : 'warning'">{{ certification.status }}</ion-badge>
+    </div>
+  </article>
+
+  <article class="info-card">
+    <h2>Reportes</h2>
+    <div class="document-row" *ngFor="let complaint of data.complaints">
+      <span>
+        <strong>{{ complaint.reason }}</strong>
+        <small>{{ complaint.description }}</small>
+      </span>
+      <ion-badge color="medium">{{ complaint.status }}</ion-badge>
+    </div>
+  </article>
+
+  <ion-button routerLink="/tourist/home" fill="outline" expand="block">
+    <ion-icon name="phone-portrait"></ion-icon>
+    Ver app turista
+  </ion-button>
+</ion-content>
